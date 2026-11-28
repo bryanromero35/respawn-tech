@@ -1,0 +1,596 @@
+/* ==========================================================================
+   SECCIONES GENERALES Y CONTENEDOR
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 36px;
+  position: relative;
+}
+
+.hud-square {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-red);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   3. SECCIÓN "LO ÚLTIMO EN HARDWARE" (ESTILO "THE LATEST" - #ECE8E1)
+   ========================================================================== */
+.catalog-section {
+  position: relative;
+  background-color: var(--bg-light);
+  color: var(--text-on-light);
+  padding: 88px 0 96px;
+  border-bottom: 1px solid var(--border-hud-light);
+  overflow: hidden;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border-hud-light);
+  padding-bottom: 20px;
+}
+
+.section-title-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-on-light);
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-on-light);
+  transition: color 0.2s ease;
+}
+
+.section-link svg {
+  color: var(--accent-red);
+  transition: transform 0.2s ease;
+}
+
+.section-link:hover {
+  color: var(--accent-red);
+}
+
+.section-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Barra de filtros */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab {
+  padding: 9px 18px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-on-light);
+  border: 1px solid rgba(15, 25, 35, 0.22);
+  background-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.filter-tab:hover {
+  border-color: var(--text-on-light);
+  background-color: rgba(15, 25, 35, 0.06);
+}
+
+.filter-tab.active {
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  border-color: var(--bg-dark);
+}
+
+.results-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted-light);
+}
+
+/* Cuadrícula de 3 columnas */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 26px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  transition: transform 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #131E29 0%, #0B1219 100%);
+  border: 1px solid rgba(15, 25, 35, 0.2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.product-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(236, 232, 225, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 232, 225, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.product-visual svg.product-svg {
+  width: 82%;
+  height: 82%;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-visual svg.product-svg {
+  transform: scale(1.06);
+}
+
+.stock-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background-color: rgba(15, 25, 35, 0.9);
+  border-left: 3px solid var(--accent-cyan);
+  color: var(--text-white);
+}
+
+.stock-badge--order {
+  border-left-color: #FFB800;
+  color: #FFD970;
+}
+
+.corner-icon {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  background-color: rgba(17, 17, 17, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-white);
+  z-index: 3;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.meta-category {
+  color: var(--accent-red);
+}
+
+.meta-sep {
+  color: rgba(15, 25, 35, 0.3);
+}
+
+.meta-spec {
+  color: var(--text-muted-light);
+}
+
+.product-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-on-light);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.product-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted-light);
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hud-light);
+}
+
+.product-price {
+  font-family: 'Oswald', var(--font-ui);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-on-light);
+  white-space: nowrap;
+}
+
+.product-price small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted-light);
+  margin-left: 2px;
+}
+
+/* ==========================================================================
+   4. BANNER DESTACADO OSCURO (ESTILO "NEW AGENT: HUSH")
+   ========================================================================== */
+.featured-banner {
+  position: relative;
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  padding: 88px 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-hud-dark);
+}
+
+.featured-banner::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(217, 26, 122, 0.25) 0%, rgba(255, 70, 85, 0.12) 40%, rgba(15, 25, 35, 0) 70%);
+  pointer-events: none;
+}
+
+.featured-diagonal {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 18%;
+  width: 340px;
+  background: linear-gradient(180deg, rgba(255, 70, 85, 0.08), rgba(217, 26, 122, 0.04));
+  transform: skewX(-18deg);
+  border-left: 1px solid rgba(255, 70, 85, 0.22);
+  border-right: 1px solid rgba(217, 26, 122, 0.18);
+  pointer-events: none;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.featured-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: 12px;
+}
+
+.featured-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.8vw, 4.8rem);
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-on-dark);
+  margin-bottom: 18px;
+}
+
+.featured-desc {
+  font-size: 1rem;
+  color: var(--text-muted-dark);
+  max-width: 500px;
+  margin-bottom: 24px;
+}
+
+.featured-specs-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-hud-dark);
+  border-bottom: 1px solid var(--border-hud-dark);
+  margin-bottom: 28px;
+}
+
+.f-spec-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.f-spec-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted-dark);
+}
+
+.f-spec-val {
+  font-family: 'Oswald', var(--font-ui);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.featured-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+}
+
+.featured-price {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  letter-spacing: 0.03em;
+  color: var(--text-white);
+}
+
+.featured-price span {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-red);
+  letter-spacing: 0.12em;
+  margin-left: 6px;
+}
+
+.featured-gpu-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.featured-gpu-stage svg {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.7));
+}
+
+/* ==========================================================================
+   5. SECCIÓN DIVIDIDA "SOMOS RESPAWN TECH" (ESTILO "WE ARE VALORANT" - #ECE8E1)
+   ========================================================================== */
+.about-section {
+  position: relative;
+  background-color: var(--bg-light);
+  color: var(--text-on-light);
+  padding: 96px 0;
+  overflow: hidden;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 4.6rem);
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-on-light);
+  margin-bottom: 22px;
+}
+
+.about-subtitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-on-light);
+  margin-bottom: 12px;
+}
+
+.about-text {
+  font-size: 1rem;
+  color: var(--text-muted-light);
+  margin-bottom: 24px;
+  max-width: 490px;
+  line-height: 1.65;
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-hud-light);
+}
+
+.pillar-val {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--accent-red);
+  line-height: 1;
+}
+
+.pillar-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-on-light);
+  margin-top: 4px;
+}
+
+/* Showcase técnico interactivo de PC Gaming */
+.rig-showcase {
+  position: relative;
+  background-color: var(--bg-dark);
+  border: 1px solid rgba(15, 25, 35, 0.25);
+  padding: 24px;
+  color: var(--text-white);
+  box-shadow: 16px 16px 0 rgba(15, 25, 35, 0.12);
+}
+
+.rig-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-hud-dark);
+}
+
+.rig-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+}
+
+.rig-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-cyan);
+}
+
+.rig-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background-color: var(--accent-cyan);
+  display: inline-block;
+}
+
+.rig-svg-box {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(circle at 50% 45%, #1A2B3D 0%, #0B1219 80%);
+  border: 1px solid var(--border-hud-dark);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.rig-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.rig-node-btn {
+  padding: 8px 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-hud-dark);
+  color: var(--text-muted-dark);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.rig-node-btn:hover,
+.rig-node-btn.active {
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+  color: var(--text-white);
+}
+
+.rig-telemetry {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--accent-red);
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.rig-tel-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.rig-tel-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted-dark);
+}
+
+.rig-tel-metric {
+  font-family: 'Oswald', var(--font-ui);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  white-space: nowrap;
+}

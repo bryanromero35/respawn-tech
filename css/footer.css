@@ -1,0 +1,83 @@
+/* ==========================================================================
+   7. FOOTER OSCURO (#111111)
+   ========================================================================== */
+.footer {
+  background-color: var(--bg-header);
+  color: var(--text-muted-dark);
+  padding: 64px 0 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 36px;
+  padding-bottom: 42px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-heading {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  margin-bottom: 16px;
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.86rem;
+}
+
+.footer-list button,
+.footer-list a {
+  color: var(--text-muted-dark);
+  text-align: left;
+  font-size: 0.86rem;
+  transition: color 0.2s ease;
+}
+
+.footer-list button:hover,
+.footer-list a:hover {
+  color: var(--accent-red);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-top: 26px;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Toast táctico */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  background-color: var(--bg-header);
+  color: var(--text-white);
+  border: 1px solid var(--border-hud-dark);
+  border-left: 4px solid var(--accent-red);
+  padding: 14px 20px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  transform: translateY(120%);
+  opacity: 0;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}

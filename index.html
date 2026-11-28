@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESPAWN TECH | Hardware · Gaming · Tecnología</title>
+
+  <!-- Tipografías Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/secciones.css">
+  <link rel="stylesheet" href="css/carrito-modales.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. NAVBAR SUPERIOR FIJA (#111111)
+       ======================================================================== -->
+  <header class="navbar" id="top">
+    <div class="nav-left">
+      <a href="#top" class="brand-logo" aria-label="Respawn Tech Inicio">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="4,4 28,4 36,12 36,20 26,24 36,36 25,36 16,24 12,24 12,36 4,36" fill="#FF4655"/>
+          <polygon points="12,11 25,11 28,14 28,17 25,18 12,18" fill="#111111"/>
+          <rect x="4" y="4" width="4" height="4" fill="#ECE8E1"/>
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-title">RESPAWN TECH</span>
+          <span class="brand-sub">HARDWARE · GAMING</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-item" id="hardwareDropdownItem">
+          <button class="nav-link" id="hardwareMenuBtn" type="button">
+            HARDWARE
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2 4l4 4 4-4H2z"/></svg>
+          </button>
+          <div class="nav-dropdown" role="menu">
+            <button class="dropdown-btn" onclick="selectCategoryFromNav('gpus')">Tarjetas Gráficas <span>›</span></button>
+            <button class="dropdown-btn" onclick="selectCategoryFromNav('cpus')">Procesadores <span>›</span></button>
+            <button class="dropdown-btn" onclick="selectCategoryFromNav('motherboards')">Placas Base <span>›</span></button>
+            <button class="dropdown-btn" onclick="selectCategoryFromNav('peripherals')">Periféricos <span>›</span></button>
+            <button class="dropdown-btn" onclick="selectCategoryFromNav('power-ram')">Fuentes y RAM <span>›</span></button>
+          </div>
+        </li>
+        <li class="nav-item"><a href="#catalogo" class="nav-link" onclick="closeMobileNav()">CATÁLOGO</a></li>
+        <li class="nav-item"><a href="#lanzamientos" class="nav-link" onclick="closeMobileNav()">LANZAMIENTOS</a></li>
+        <li class="nav-item"><a href="#nosotros" class="nav-link" onclick="closeMobileNav()">NOSOTROS</a></li>
+        <li class="nav-item">
+          <button type="button" class="nav-link" onclick="openB2BRegistration()">EMPRESAS B2B</button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="nav-right">
+      <!-- Botón Buscador -->
+      <button class="icon-btn" id="searchToggleBtn" type="button" title="Buscar hardware" aria-label="Abrir buscador">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+        </svg>
+      </button>
+
+      <!-- Botón Carrito -->
+      <button class="icon-btn" id="openCartBtn" type="button" title="Ver carrito" aria-label="Abrir carrito">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 6h15l-1.5 9h-12z"/>
+          <circle cx="9" cy="20" r="1.5"/>
+          <circle cx="18" cy="20" r="1.5"/>
+          <path d="M6 6L4 3H2"/>
+        </svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+
+      <!-- Área dinámica de Iniciar Sesión / Cuenta -->
+      <div id="navAuthArea"></div>
+
+      <!-- Menú móvil -->
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Abrir menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Barra de búsqueda desplegable en vivo -->
+  <div class="search-bar-overlay" id="searchBarOverlay">
+    <div class="search-bar-inner">
+      <input type="text" id="searchInput" class="search-bar-input" placeholder="Buscar por producto, modelo o especificación (ej. RTX 5080, Ryzen, DDR5, OLED, NVMe)..." aria-label="Buscar productos">
+      <button type="button" class="val-btn" style="padding: 12px 22px;" onclick="closeSearchBar()">CERRAR</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. SECCIÓN HERO (#0F1923)
+       ======================================================================== -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow-red"></div>
+    <div class="hero-glow-cyan"></div>
+    <div class="hero-hud-rail hero-hud-rail--left"></div>
+    <div class="hero-hud-rail hero-hud-rail--right"></div>
+
+    <div class="hero-silhouette" aria-hidden="true">
+      <svg viewBox="0 0 1100 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M55 460 L215 115 L885 115 L1045 460" stroke="rgba(236,232,225,0.12)" stroke-width="1"/>
+        <path d="M140 76 L960 76" stroke="rgba(255,70,85,0.4)" stroke-width="1" stroke-dasharray="8 8"/>
+        <rect x="210" y="135" width="680" height="250" stroke="rgba(236,232,225,0.18)" stroke-width="1.5"/>
+        <polygon points="210,135 270,135 210,195" fill="rgba(255,70,85,0.22)"/>
+        <polygon points="890,385 830,385 890,325" fill="rgba(0,240,255,0.18)"/>
+        <circle cx="370" cy="260" r="78" stroke="rgba(236,232,225,0.22)" stroke-width="1.5"/>
+        <circle cx="370" cy="260" r="24" stroke="rgba(255,70,85,0.55)" stroke-width="2"/>
+        <circle cx="550" cy="260" r="78" stroke="rgba(236,232,225,0.22)" stroke-width="1.5"/>
+        <circle cx="550" cy="260" r="24" stroke="rgba(255,70,85,0.55)" stroke-width="2"/>
+        <circle cx="730" cy="260" r="78" stroke="rgba(236,232,225,0.22)" stroke-width="1.5"/>
+        <circle cx="730" cy="260" r="24" stroke="rgba(0,240,255,0.55)" stroke-width="2"/>
+        <path d="M80 260 H210 M890 260 H1020 M550 76 V135 M550 385 V455" stroke="rgba(236,232,225,0.15)" stroke-width="1"/>
+        <rect x="206" y="256" width="8" height="8" fill="#FF4655"/>
+        <rect x="886" y="256" width="8" height="8" fill="#00F0FF"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-kicker">
+        <span>SAN SALVADOR · EL SALVADOR</span>
+        <span>//</span>
+        <span>VENTAS B2C &amp; B2B</span>
+      </div>
+      <h1 class="hero-title">RESPAWN TECH</h1>
+      <p class="hero-subtitle">RESPAWN TECH — HARDWARE DE ALTO RENDIMIENTO, COMPONENTES Y GAMING</p>
+      <div class="val-btn-frame">
+        <a href="#catalogo" class="val-btn">EXPLORAR CATÁLOGO</a>
+      </div>
+    </div>
+
+    <div class="hero-hud-tag"><span></span> ARSENAL CERTIFICADO // PRECIOS EN USD</div>
+    <div class="hero-hud-coords">13.6929° N · 89.2182° W</div>
+  </section>
+
+  <!-- ========================================================================
+       3. SECCIÓN "LO ÚLTIMO EN HARDWARE" (CATÁLOGO - #ECE8E1)
+       ======================================================================== -->
+  <section class="catalog-section" id="catalogo">
+    <div class="hud-square" style="top: 42px; right: 8%;"></div>
+    <div class="hud-square" style="bottom: 36px; left: 4%;"></div>
+
+    <div class="container">
+      <div class="section-header-row">
+        <h2 class="section-title-lg">LO ÚLTIMO EN HARDWARE</h2>
+        <button type="button" class="section-link" onclick="resetFilters()">
+          VER CATÁLOGO COMPLETO
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M7 17L17 7M17 7H8M17 7V16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pestañas de filtro de categoría -->
+      <div class="filter-bar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-cat="all">TODOS</button>
+          <button class="filter-tab" data-cat="gpus">GPUS</button>
+          <button class="filter-tab" data-cat="cpus">PROCESADORES</button>
+          <button class="filter-tab" data-cat="motherboards">PLACAS BASE</button>
+          <button class="filter-tab" data-cat="peripherals">PERIFÉRICOS</button>
+          <button class="filter-tab" data-cat="power-ram">ENERGÍA / RAM</button>
+        </div>
+        <div class="results-count" id="resultsCount">MOSTRANDO 8 PRODUCTOS</div>
+      </div>
+
+      <!-- Cuadrícula de productos -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. BANNER DESTACADO OSCURO
+       ======================================================================== -->
+  <section class="featured-banner" id="lanzamientos">
+    <div class="featured-diagonal"></div>
+    <div class="container">
+      <div class="featured-grid">
+        <div>
+          <div class="featured-tag">// LANZAMIENTO DESTACADO</div>
+          <h2 class="featured-title">NUEVO ARSENAL:<br>RTX 5080 OC</h2>
+          <p class="featured-desc">
+            Potencia gráfica de arquitectura de nueva generación para jugar en 4K a tasas competitivas y acelerar flujos de trabajo profesionales en renderizado e IA. Cámara de vapor CNC y triple ventilación axial silenciosa.
+          </p>
+
+          <div class="featured-specs-strip">
+            <div>
+              <span class="f-spec-label">MEMORIA</span>
+              <span class="f-spec-val">16GB GDDR7</span>
+            </div>
+            <div>
+              <span class="f-spec-label">INTERFAZ</span>
+              <span class="f-spec-val">PCIe 5.0 x16</span>
+            </div>
+            <div>
+              <span class="f-spec-label">BOOST CLOCK</span>
+              <span class="f-spec-val">2,730 MHz</span>
+            </div>
+            <div>
+              <span class="f-spec-label">GARANTÍA</span>
+              <span class="f-spec-val">3 AÑOS SV</span>
+            </div>
+          </div>
+
+          <div class="featured-cta-row">
+            <div class="featured-price">$1,199.00<span>USD</span></div>
+            <div class="val-btn-frame">
+              <button type="button" class="val-btn" onclick="addToCart('gpu-5080')">AGREGAR AL CARRITO</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-gpu-stage">
+          <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 44 H172 L196 68" stroke="#FF4655" stroke-width="1.3"/>
+            <text x="30" y="36" fill="#FF4655" font-family="Rajdhani, sans-serif" font-size="12" font-weight="700" letter-spacing="2">TRIPLE AXIAL COOLING // 325MM</text>
+            <path d="M610 316 H462 L438 292" stroke="#00F0FF" stroke-width="1.3"/>
+            <text x="458" y="334" fill="#00F0FF" font-family="Rajdhani, sans-serif" font-size="12" font-weight="700" letter-spacing="2">16GB GDDR7 · OC EDITION</text>
+
+            <polygon points="75,90 545,90 575,120 575,265 545,285 75,285 55,265 55,110" fill="#16212D" stroke="#ECE8E1" stroke-width="2"/>
+            <rect x="42" y="80" width="14" height="225" fill="#9CA6B0"/>
+            <rect x="45" y="125" width="8" height="24" fill="#0F1923"/>
+            <rect x="45" y="160" width="8" height="24" fill="#0F1923"/>
+            <rect x="45" y="195" width="8" height="24" fill="#0F1923"/>
+
+            <polygon points="105,90 520,90 505,104 120,104" fill="#FF4655"/>
+            <rect x="130" y="94" width="140" height="4" fill="#ECE8E1"/>
+            <text x="385" y="100" fill="#0F1923" font-family="Inter, sans-serif" font-size="9" font-weight="800" letter-spacing="2">RESPAWN RTX 5080</text>
+
+            <polygon points="85,120 140,120 115,265 85,265" fill="#1E2D3C"/>
+            <polygon points="545,120 490,120 515,265 545,265" fill="#1E2D3C"/>
+            <line x1="75" y1="274" x2="555" y2="274" stroke="#E0247A" stroke-width="2.2"/>
+
+            <g transform="translate(175 190)">
+              <circle r="60" fill="#0B1118" stroke="#364758" stroke-width="3"/>
+              <circle r="52" stroke="#FF4655" stroke-width="1" stroke-dasharray="6 4"/>
+              <path d="M0,-48 C18,-35 22,-10 0,0 C-18,-10 -16,-36 0,-48 Z" fill="#233344"/>
+              <path d="M48,0 C35,18 10,22 0,0 C10,-18 36,-16 48,0 Z" fill="#233344"/>
+              <path d="M0,48 C-18,35 -22,10 0,0 C18,10 16,36 0,48 Z" fill="#233344"/>
+              <path d="M-48,0 C-35,-18 -10,-22 0,0 C-10,18 -36,16 -48,0 Z" fill="#233344"/>
+              <circle r="15" fill="#16212D" stroke="#FF4655" stroke-width="2"/>
+              <circle r="5" fill="#ECE8E1"/>
+            </g>
+
+            <g transform="translate(315 190)">
+              <circle r="62" fill="#0B1118" stroke="#FF4655" stroke-width="2.5"/>
+              <circle r="54" stroke="rgba(236,232,225,0.35)" stroke-width="1" stroke-dasharray="10 5"/>
+              <path d="M0,-50 C18,-36 22,-10 0,0 C-18,-10 -16,-36 0,-50 Z" fill="#27394C"/>
+              <path d="M50,0 C36,18 10,22 0,0 C10,-18 36,-16 50,0 Z" fill="#27394C"/>
+              <path d="M0,50 C-18,36 -22,10 0,0 C18,10 16,36 0,50 Z" fill="#27394C"/>
+              <path d="M-50,0 C-36,-18 -10,-22 0,0 C-10,18 -36,16 -50,0 Z" fill="#27394C"/>
+              <circle r="16" fill="#FF4655"/>
+              <polygon points="-5,-5 5,-5 5,0 0,0 5,5 -5,5" fill="#0F1923"/>
+            </g>
+
+            <g transform="translate(455 190)">
+              <circle r="60" fill="#0B1118" stroke="#364758" stroke-width="3"/>
+              <circle r="52" stroke="#00F0FF" stroke-width="1" stroke-dasharray="6 4"/>
+              <path d="M0,-48 C18,-35 22,-10 0,0 C-18,-10 -16,-36 0,-48 Z" fill="#233344"/>
+              <path d="M48,0 C35,18 10,22 0,0 C10,-18 36,-16 48,0 Z" fill="#233344"/>
+              <path d="M0,48 C-18,35 -22,10 0,0 C18,10 16,36 0,48 Z" fill="#233344"/>
+              <path d="M-48,0 C-35,-18 -10,-22 0,0 C-10,18 -36,16 -48,0 Z" fill="#233344"/>
+              <circle r="15" fill="#16212D" stroke="#00F0FF" stroke-width="2"/>
+              <circle r="5" fill="#ECE8E1"/>
+            </g>
+
+            <rect x="135" y="285" width="165" height="12" fill="#D4AF37"/>
+            <rect x="155" y="285" width="6" height="12" fill="#0F1923"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. SECCIÓN "SOMOS RESPAWN TECH"
+       ======================================================================== -->
+  <section class="about-section" id="nosotros">
+    <div class="hud-square" style="top: 64px; left: 52%;"></div>
+    <div class="hud-square" style="bottom: 72px; left: 46%;"></div>
+
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <h2 class="about-title">SOMOS<br>RESPAWN TECH</h2>
+          <p class="about-subtitle">DESAFÍA LOS LÍMITES DE TU SETUP</p>
+          <p class="about-text">
+            Proveer soluciones de hardware de alto rendimiento y última generación, asesorando a cada cliente en compatibilidad técnica para que encuentre los componentes ideales. Atendemos tanto a <strong>gamers y creadores particulares (B2C)</strong> como a <strong>empresas e instituciones (B2B)</strong> con facturación fiscal y cotizaciones a medida en El Salvador.
+          </p>
+
+          <div class="about-pillars">
+            <div>
+              <div class="pillar-val">B2C / B2B</div>
+              <div class="pillar-label">Cuentas y Facturación</div>
+            </div>
+            <div>
+              <div class="pillar-val">100%</div>
+              <div class="pillar-label">Asesoría Técnica</div>
+            </div>
+            <div>
+              <div class="pillar-val">SV</div>
+              <div class="pillar-label">Cobertura Nacional</div>
+            </div>
+          </div>
+
+          <div class="val-btn-frame val-btn-frame--light">
+            <button type="button" class="val-btn" onclick="openB2BRegistration()">CREAR CUENTA B2B / B2C</button>
+          </div>
+        </div>
+
+        <!-- Diagrama Interactivo de Blueprint PC Gaming -->
+        <div class="rig-showcase">
+          <div class="rig-header">
+            <span class="rig-badge">// BLUEPRINT INTERACTIVO · ENSAMBLE PRO</span>
+            <span class="rig-status">HAZ CLIC EN UN COMPONENTE</span>
+          </div>
+
+          <div class="rig-svg-box">
+            <svg viewBox="0 0 520 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="95" y="16" width="330" height="238" fill="#101A24" stroke="#ECE8E1" stroke-width="2"/>
+
+              <g class="rig-hotspot" onclick="inspectRig('motherboard')">
+                <rect id="bp-motherboard" x="116" y="34" width="190" height="156" fill="#182635" stroke="rgba(236,232,225,0.35)" stroke-width="1.5"/>
+                <rect x="234" y="52" width="7" height="62" fill="#FF4655"/>
+                <rect x="246" y="52" width="7" height="62" fill="#ECE8E1"/>
+                <rect x="258" y="52" width="7" height="62" fill="#FF4655"/>
+                <rect x="270" y="52" width="7" height="62" fill="#ECE8E1"/>
+              </g>
+
+              <g class="rig-hotspot" onclick="inspectRig('cpu')">
+                <rect id="bp-cpu" x="166" y="60" width="46" height="46" fill="#0F1923" stroke="#00F0FF" stroke-width="2.2"/>
+                <circle cx="189" cy="83" r="11" stroke="#FF4655" stroke-width="2"/>
+                <text x="189" y="118" text-anchor="middle" fill="#9CA6B0" font-family="Rajdhani, sans-serif" font-size="9" font-weight="700">CPU AM5</text>
+              </g>
+
+              <g class="rig-hotspot" onclick="inspectRig('gpu')">
+                <rect id="bp-gpu" x="128" y="138" width="218" height="36" fill="#1E2C3A" stroke="#FF4655" stroke-width="2.5"/>
+                <line x1="138" y1="158" x2="334" y2="158" stroke="#FF4655" stroke-width="3"/>
+                <text x="142" y="151" fill="#ECE8E1" font-family="Inter, sans-serif" font-size="9" font-weight="800" letter-spacing="1.5">RTX 5080 OC 16GB</text>
+              </g>
+
+              <g class="rig-hotspot" onclick="inspectRig('psu')">
+                <rect id="bp-psu" x="95" y="202" width="330" height="52" fill="#0B1219" stroke="rgba(236,232,225,0.28)" stroke-width="1.5"/>
+                <rect x="112" y="214" width="128" height="28" fill="#152230" stroke="#00F0FF" stroke-width="1"/>
+                <text x="176" y="232" text-anchor="middle" fill="#ECE8E1" font-family="Rajdhani, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">750W 80+ TITANIUM</text>
+              </g>
+
+              <rect x="372" y="34" width="34" height="156" fill="#0B1219" stroke="rgba(0,240,255,0.35)"/>
+              <circle cx="389" cy="64" r="13" stroke="#00F0FF" stroke-width="1.4"/>
+              <circle cx="389" cy="112" r="13" stroke="#00F0FF" stroke-width="1.4"/>
+              <circle cx="389" cy="160" r="13" stroke="#00F0FF" stroke-width="1.4"/>
+              <path d="M212 72 C260 28, 330 26, 372 50" stroke="#535A5F" stroke-width="3.5" fill="none"/>
+              <path d="M212 84 C264 40, 330 40, 372 62" stroke="#535A5F" stroke-width="3.5" fill="none"/>
+            </svg>
+          </div>
+
+          <div class="rig-selector">
+            <button type="button" class="rig-node-btn active" data-part="gpu" onclick="inspectRig('gpu')">GPU</button>
+            <button type="button" class="rig-node-btn" data-part="cpu" onclick="inspectRig('cpu')">CPU</button>
+            <button type="button" class="rig-node-btn" data-part="motherboard" onclick="inspectRig('motherboard')">PLACA BASE</button>
+            <button type="button" class="rig-node-btn" data-part="psu" onclick="inspectRig('psu')">FUENTE PSU</button>
+          </div>
+
+          <div class="rig-telemetry">
+            <div>
+              <div class="rig-tel-title" id="rigTelTitle">RTX 5080 OC · 16GB GDDR7</div>
+              <div class="rig-tel-desc" id="rigTelDesc">Aceleración IA, PCIe 5.0 y trazado de rayos nativo para 4K competitivo.</div>
+            </div>
+            <button type="button" class="rig-tel-action" id="rigCatBtn" onclick="selectCategoryFromNav('gpus')">
+              VER GPUS ›
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. FOOTER OSCURO (#111111)
+       ======================================================================== -->
+  <footer class="footer" id="soporte">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="border-right: none; padding-right: 0; margin-bottom: 14px;">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+              <polygon points="4,4 28,4 36,12 36,20 26,24 36,36 25,36 16,24 12,24 12,36 4,36" fill="#FF4655"/>
+              <polygon points="12,11 25,11 28,14 28,17 25,18 12,18" fill="#111111"/>
+            </svg>
+            <div class="brand-wordmark">
+              <span class="brand-title">RESPAWN TECH</span>
+              <span class="brand-sub">S.A. DE C.V.</span>
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; max-width: 310px; line-height: 1.6;">
+            Comercialización de componentes, accesorios, periféricos y equipos informáticos de alto rendimiento en la República de El Salvador.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">CONTACTO OFICIAL</h3>
+          <ul class="footer-list">
+            <li>San Salvador, El Salvador</li>
+            <li>info@respawntech.com</li>
+            <li>Tel: 7788-4455</li>
+            <li>www.respawntech.com</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">CATEGORÍAS</h3>
+          <ul class="footer-list">
+            <li><button type="button" onclick="selectCategoryFromNav('gpus')">Tarjetas Gráficas</button></li>
+            <li><button type="button" onclick="selectCategoryFromNav('cpus')">Procesadores</button></li>
+            <li><button type="button" onclick="selectCategoryFromNav('motherboards')">Placas Base</button></li>
+            <li><button type="button" onclick="selectCategoryFromNav('peripherals')">Periféricos Gaming</button></li>
+            <li><button type="button" onclick="selectCategoryFromNav('power-ram')">Fuentes y RAM</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">MARCO LEGAL Y CUENTAS</h3>
+          <ul class="footer-list">
+            <li><button type="button" onclick="openLegalModal('terms')">Términos y Condiciones / Garantías</button></li>
+            <li><button type="button" onclick="openLegalModal('privacy')">Protección de Datos Personales</button></li>
+            <li><button type="button" onclick="openAuthModal('login')">Iniciar Sesión</button></li>
+            <li><button type="button" onclick="openB2BRegistration()">Registro Empresarial B2B</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 RESPAWN TECH S.A. DE C.V. — TODOS LOS DERECHOS RESERVADOS.</span>
+        <span>PRECIOS EN USD · SAN SALVADOR, REPÚBLICA DE EL SALVADOR</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       OVERLAY + DRAWER CARRITO + MODALES (LOGIN/REGISTRO, PERFIL, SPECS, CHECKOUT, LEGAL)
+       ======================================================================== -->
+  <div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
+
+  <!-- CARRITO DESLIZABLE -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="drawer-header">
+      <h2 class="drawer-title">TU CARRITO</h2>
+      <button class="close-btn" type="button" onclick="closeAllOverlays()" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Envío estimado</span>
+        <span id="cartShipping">$0.00</span>
+      </div>
+      <div class="summary-row summary-row--total">
+        <span>TOTAL USD</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button type="button" class="val-btn val-btn--compact" onclick="handleProceedToCheckout()">
+        FINALIZAR COMPRA
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL 1: INICIAR SESIÓN Y CREAR CUENTA (B2C / B2B) -->
+  <div class="modal-shell" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="authModalTitle">ACCESO DE CLIENTE · RESPAWN TECH</h2>
+        <button class="close-btn" type="button" onclick="closeAllOverlays()" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">INICIAR SESIÓN</button>
+        <button type="button" class="modal-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">CREAR CUENTA</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="auth-notice" id="checkoutAuthNotice">
+          <strong>PASO REQUERIDO:</strong> Inicia sesión o crea tu cuenta <strong>B2C (Particular)</strong> o <strong>B2B (Empresarial)</strong> para validar tus datos de entrega, facturación y completar tu compra.
+        </div>
+
+        <!-- PESTAÑA A: INICIAR SESIÓN -->
+        <div id="loginTabPanel">
+          <form id="loginForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group form-group--full">
+                <label class="form-label" for="loginEmail">Correo Electrónico *</label>
+                <input type="email" id="loginEmail" class="form-control" placeholder="ejemplo@correo.com" required>
+              </div>
+              <div class="form-group form-group--full">
+                <label class="form-label" for="loginPassword">Contraseña *</label>
+                <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+              </div>
+            </div>
+
+            <div class="form-error" id="loginError"></div>
+
+            <button type="submit" class="val-btn val-btn--compact" style="margin-top: 14px;">
+              INGRESAR A MI CUENTA
+            </button>
+          </form>
+
+          <div class="demo-access-box">
+            <span class="demo-label">// ACCESO RÁPIDO PARA PRUEBAS LOCALES</span>
+            <div class="demo-btn-row">
+              <button type="button" class="demo-btn" onclick="quickDemoLogin('B2C')">
+                PROBAR DEMO B2C (PARTICULAR)
+              </button>
+              <button type="button" class="demo-btn" onclick="quickDemoLogin('B2B')">
+                PROBAR DEMO B2B (EMPRESARIAL)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA B: CREAR CUENTA (SELECCIÓN B2C / B2B) -->
+        <div id="registerTabPanel" style="display: none;">
+          <form id="registerForm" novalidate>
+            <div class="form-section-title" style="margin-top: 0;">1. SELECCIONA TU TIPO DE CUENTA</div>
+            <div class="client-type-grid">
+              <button type="button" class="client-type-card active" id="regTypeB2C" onclick="setRegisterClientType('B2C')">
+                <strong>CLIENTE B2C</strong>
+                <span>Particular: compras personales, consumidor final y garantías directas.</span>
+              </button>
+              <button type="button" class="client-type-card" id="regTypeB2B" onclick="setRegisterClientType('B2B')">
+                <strong>CLIENTE B2B</strong>
+                <span>Empresarial: crédito fiscal, datos tributarios (NIT/NRC) y cotizaciones.</span>
+              </button>
+            </div>
+
+            <div class="b2b-fields" id="regB2BFields">
+              <div class="form-section-title" style="margin-top: 0;">DATOS FISCALES EMPRESARIALES (B2B)</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="regRazonSocial">Razón Social / Empresa *</label>
+                  <input type="text" id="regRazonSocial" class="form-control" placeholder="Ej. Soluciones Tech S.A. de C.V.">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="regNit">NIT *</label>
+                  <input type="text" id="regNit" class="form-control" placeholder="0614-150520-101-2">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="regNrc">NRC *</label>
+                  <input type="text" id="regNrc" class="form-control" placeholder="Ej. 245890-4">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="regFiscalAddress">Dirección Fiscal / Correo DTE *</label>
+                  <input type="text" id="regFiscalAddress" class="form-control" placeholder="facturacion@empresa.com / Dir. fiscal">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section-title">2. DATOS PERSONALES Y ENTREGA</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" id="regNameLabel" for="regFullName">Nombre Completo *</label>
+                <input type="text" id="regFullName" class="form-control" placeholder="Ej. Carlos Romero" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regEmail">Correo Electrónico *</label>
+                <input type="email" id="regEmail" class="form-control" placeholder="correo@ejemplo.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regPhone">Teléfono / WhatsApp *</label>
+                <input type="tel" id="regPhone" class="form-control" placeholder="Ej. 7788-4455" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regPassword">Contraseña *</label>
+                <input type="password" id="regPassword" class="form-control" placeholder="Mínimo 4 caracteres" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regDepartment">Departamento (El Salvador) *</label>
+                <select id="regDepartment" class="form-control" required>
+                  <option value="San Salvador">San Salvador</option>
+                  <option value="La Libertad">La Libertad</option>
+                  <option value="Santa Ana">Santa Ana</option>
+                  <option value="San Miguel">San Miguel</option>
+                  <option value="Sonsonate">Sonsonate</option>
+                  <option value="La Paz">La Paz</option>
+                  <option value="Usulután">Usulután</option>
+                  <option value="Ahuachapán">Ahuachapán</option>
+                  <option value="Cuscatlán">Cuscatlán</option>
+                  <option value="Chalatenango">Chalatenango</option>
+                  <option value="La Unión">La Unión</option>
+                  <option value="San Vicente">San Vicente</option>
+                  <option value="Morazán">Morazán</option>
+                  <option value="Cabañas">Cabañas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regMunicipality">Municipio / Distrito *</label>
+                <input type="text" id="regMunicipality" class="form-control" placeholder="Ej. San Salvador Centro / Santa Tecla" required>
+              </div>
+              <div class="form-group form-group--full">
+                <label class="form-label" for="regAddress">Dirección Exacta de Entrega *</label>
+                <input type="text" id="regAddress" class="form-control" placeholder="Colonia, calle, número de casa/local y punto de referencia" required>
+              </div>
+            </div>
+
+            <div class="form-error" id="registerError"></div>
+
+            <button type="submit" class="val-btn val-btn--compact" style="margin-top: 14px;">
+              CREAR CUENTA E INICIAR SESIÓN
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: MI PERFIL Y MIS PEDIDOS -->
+  <div class="modal-shell" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-box" style="max-width: 720px;">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="profileModalTitle">MI CUENTA · RESPAWN TECH</h2>
+        <button class="close-btn" type="button" onclick="closeAllOverlays()" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" id="tabProfileBtn" onclick="switchProfileTab('profile')">MI PERFIL Y DATOS</button>
+        <button type="button" class="modal-tab-btn" id="tabOrdersBtn" onclick="switchProfileTab('orders')">MIS PEDIDOS (<span id="profileOrdersTabCount">0</span>)</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="profileTabPanel"></div>
+        <div id="ordersTabPanel" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ESPECIFICACIONES DE PRODUCTO -->
+  <div class="modal-shell" id="specsModal" role="dialog" aria-modal="true" aria-labelledby="specsModalTitle">
+    <div class="modal-box" style="max-width: 640px;">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="specsModalTitle">FICHA TÉCNICA</h2>
+        <button class="close-btn" type="button" onclick="closeAllOverlays()" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="specsModalContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CHECKOUT INTEGRADO -->
+  <div class="modal-shell" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-box">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="checkoutTitle">FINALIZAR COMPRA · RESPAWN TECH</h2>
+        <button class="close-btn" type="button" onclick="closeAllOverlays()" aria-label="Cerrar checkout">✕</button>
+      </div>
+
+      <div class="modal-body" id="checkoutFormContainer">
+        <div class="account-mode-banner" id="checkoutAccountBanner"></div>
+
+        <form id="checkoutForm" novalidate>
+          <div class="b2b-fields" id="chkB2BFields">
+            <div class="form-section-title" style="margin-top: 0;">DATOS DE CRÉDITO FISCAL (B2B)</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="chkRazonSocial">Razón Social *</label>
+                <input type="text" id="chkRazonSocial" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="chkNit">NIT *</label>
+                <input type="text" id="chkNit" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="chkNrc">NRC *</label>
+                <input type="text" id="chkNrc" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="chkFiscalAddress">Dirección Fiscal / Correo DTE *</label>
+                <input type="text" id="chkFiscalAddress" class="form-control">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section-title" style="margin-top: 0;">1. DATOS DEL COMPRADOR Y ENTREGA</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" id="chkNameLabel" for="chkFullName">Nombre Completo *</label>
+              <input type="text" id="chkFullName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="chkEmail">Correo Electrónico *</label>
+              <input type="email" id="chkEmail" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="chkPhone">Teléfono *</label>
+              <input type="tel" id="chkPhone" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="chkDepartment">Departamento (Calcula Envío) *</label>
+              <select id="chkDepartment" class="form-control" onchange="updateCheckoutTotals()" required>
+                <option value="San Salvador">San Salvador ($3.50)</option>
+                <option value="La Libertad">La Libertad ($5.50)</option>
+                <option value="Santa Ana">Santa Ana ($5.50)</option>
+                <option value="San Miguel">San Miguel ($5.50)</option>
+                <option value="Sonsonate">Sonsonate ($5.50)</option>
+                <option value="La Paz">La Paz ($5.50)</option>
+                <option value="Usulután">Usulután ($5.50)</option>
+                <option value="Ahuachapán">Ahuachapán ($5.50)</option>
+                <option value="Cuscatlán">Cuscatlán ($5.50)</option>
+                <option value="Chalatenango">Chalatenango ($5.50)</option>
+                <option value="La Unión">La Unión ($5.50)</option>
+                <option value="San Vicente">San Vicente ($5.50)</option>
+                <option value="Morazán">Morazán ($5.50)</option>
+                <option value="Cabañas">Cabañas ($5.50)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="chkMunicipality">Municipio *</label>
+              <input type="text" id="chkMunicipality" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="chkAddress">Dirección Exacta *</label>
+              <input type="text" id="chkAddress" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-section-title">2. MÉTODO DE PAGO</div>
+          <div class="payment-grid">
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="Tarjeta de Crédito / Débito" checked>
+              Tarjeta de Crédito / Débito
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="Transferencia Bancaria">
+              Transferencia Bancaria
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="Efectivo">
+              Efectivo
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="Cuotas">
+              Compra en Cuotas
+            </label>
+          </div>
+
+          <div class="checkout-totals-box">
+            <div class="summary-row">
+              <span>Subtotal de productos</span>
+              <span id="chkSubtotalVal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span id="chkShippingLabel">Envío (San Salvador · Gratis desde $150)</span>
+              <span id="chkShippingVal">$0.00</span>
+            </div>
+            <div class="summary-row summary-row--total" style="margin-bottom: 0;">
+              <span>IMPORTE TOTAL A PAGAR</span>
+              <span id="chkTotalVal" style="color: var(--accent-red);">$0.00 USD</span>
+            </div>
+          </div>
+
+          <label class="terms-check">
+            <input type="checkbox" id="chkAcceptTerms">
+            <span>He leído y acepto los <button type="button" style="color: var(--accent-red); text-decoration: underline;" onclick="openLegalModal('terms')">Términos y Condiciones de Uso y Compra Online</button> y la Política de Privacidad de Respawn Tech S.A. de C.V.</span>
+          </label>
+
+          <div class="form-error" id="checkoutError"></div>
+
+          <button type="submit" class="val-btn val-btn--compact">
+            CONFIRMAR PEDIDO Y VALIDAR PAGO
+          </button>
+        </form>
+      </div>
+
+      <div class="modal-body" id="checkoutSuccessContainer" style="display: none;">
+        <div class="order-confirm-box">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" style="margin: 0 auto 10px;">
+            <polygon points="12 2 22 7 22 17 12 22 2 17 2 7 12 2"/>
+            <polyline points="8 12 11 15 16 9"/>
+          </svg>
+          <h3 style="font-family: var(--font-display); font-size: 2.1rem; letter-spacing: 0.04em;">PEDIDO REGISTRADO CON ÉXITO</h3>
+          <p style="color: var(--text-muted-dark); font-size: 0.9rem;">
+            Tu orden fue guardada en tu historial de cuenta y el comprobante fue enviado a tu correo.
+          </p>
+          <div class="order-code" id="generatedOrderCode">RT-2026-0000</div>
+
+          <div class="order-summary-card" id="orderSummaryDetails"></div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+            <button type="button" class="val-btn" onclick="openProfileModal('orders')">VER EN MIS PEDIDOS</button>
+            <button type="button" class="val-btn val-btn--outline" onclick="closeAllOverlays()">SEGUIR EXPLORANDO</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: TÉRMINOS, GARANTÍAS Y PRIVACIDAD -->
+  <div class="modal-shell" id="legalModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 640px;">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="legalModalTitle">INFORMACIÓN LEGAL</h2>
+        <button class="close-btn" type="button" onclick="closeAllOverlays()" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="legalModalContent" style="font-size: 0.9rem; line-height: 1.65;"></div>
+    </div>
+  </div>
+
+  <!-- Toast Táctico -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts modulares en orden -->
+  <script src="js/products.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
