@@ -2,7 +2,8 @@ const STORAGE_KEYS = {
   USERS: 'respawn_tech_users_v2',
   SESSION: 'respawn_tech_session_v2',
   ORDERS: 'respawn_tech_orders_v2',
-  CART: 'respawn_tech_cart_v2'
+  CART: 'respawn_tech_cart_v2',
+  CONSENT: 'respawn_tech_cookie_consent_v1'
 };
 
 const state = {
@@ -26,7 +27,9 @@ function loadPersistedData() {
       localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
     }
 
-    const savedSessionEmail = localStorage.getItem(STORAGE_KEYS.SESSION);
+    const consent = getCookieConsent();
+
+    const savedSessionEmail = consent === 'accepted' ? localStorage.getItem(STORAGE_KEYS.SESSION) : null;
     if (savedSessionEmail) {
       state.currentUser = state.users.find(
         u => u.email.toLowerCase() === savedSessionEmail.toLowerCase()
@@ -36,8 +39,13 @@ function loadPersistedData() {
     const savedOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
     state.orders = Array.isArray(savedOrders) ? savedOrders : [];
 
-    const savedCart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || '[]');
-    state.cart = Array.isArray(savedCart) ? savedCart : [];
+    if (consent === 'accepted') {
+      const savedCart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || '[]');
+      state.cart = Array.isArray(savedCart) ? savedCart : [];
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.CART);
+      state.cart = [];
+    }
   } catch (err) {
     state.users = [...DEMO_ACCOUNTS];
     state.orders = [];
@@ -51,7 +59,7 @@ function saveUsers() {
 
 function saveSession() {
   try {
-    if (state.currentUser) {
+    if (state.currentUser && getCookieConsent() === 'accepted') {
       localStorage.setItem(STORAGE_KEYS.SESSION, state.currentUser.email);
     } else {
       localStorage.removeItem(STORAGE_KEYS.SESSION);
@@ -64,7 +72,54 @@ function saveOrders() {
 }
 
 function saveCart() {
-  try { localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart)); } catch (e) {}
+  try {
+    if (getCookieConsent() === 'accepted') {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.CART);
+    }
+  } catch (e) {}
+}
+
+function getCookieConsent() {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.CONSENT);
+  } catch (e) {
+    return null;
+  }
+}
+
+function initCookieBanner() {
+  const banner = document.getElementById('cookieBanner');
+  if (!banner) return;
+  if (!getCookieConsent()) {
+    setTimeout(() => banner.classList.add('show'), 450);
+  }
+}
+
+function reopenCookieBanner() {
+  const banner = document.getElementById('cookieBanner');
+  if (banner) banner.classList.add('show');
+}
+
+function setCookieConsent(decision) {
+  try {
+    localStorage.setItem(STORAGE_KEYS.CONSENT, decision);
+    if (decision === 'accepted') {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+      if (state.currentUser) {
+        localStorage.setItem(STORAGE_KEYS.SESSION, state.currentUser.email);
+      }
+      showToast('PREFERENCIAS GUARDADAS: PERSISTENCIA ACTIVADA');
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.CART);
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      showToast('PERSISTENCIA DENEGADA: NAVEGACIÓN EN MEMORIA TEMPORAL');
+    }
+  } catch (e) {}
+
+  const banner = document.getElementById('cookieBanner');
+  if (banner) banner.classList.remove('show');
 }
 
 function openLegalModal(type) {

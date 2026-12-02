@@ -3,6 +3,7 @@ function renderProducts() {
   const countEl = document.getElementById('resultsCount');
 
   const filtered = PRODUCTS.filter(p => {
+    if (p.featuredOnly) return false;
     const matchCat = state.category === 'all' || p.category === state.category;
     const q = state.searchQuery.trim().toLowerCase();
     const matchSearch = !q ||
@@ -28,7 +29,7 @@ function renderProducts() {
     <article class="product-card">
       <div class="product-visual" onclick="openSpecsModal('${p.id}')" title="Ver ficha técnica">
         <span class="stock-badge ${p.stock === 'BAJO PEDIDO' ? 'stock-badge--order' : ''}">${p.stock}</span>
-        ${getProductSVG(p.svgType)}
+        ${p.image ? `<img src="${p.image}" alt="${p.name}" class="product-img">` : getProductSVG(p.svgType)}
         <button type="button" class="specs-trigger-btn" onclick="event.stopPropagation(); openSpecsModal('${p.id}')">
           SPECS
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
@@ -64,7 +65,9 @@ function openSpecsModal(productId) {
   document.getElementById('specsModalTitle').textContent = p.name;
   document.getElementById('specsModalContent').innerHTML = `
     <div style="background: #0B1219; border: 1px solid var(--border-dark); padding: 18px; display: flex; justify-content: center; margin-bottom: 18px;">
-      <div style="width: 280px;">${getProductSVG(p.svgType)}</div>
+      <div style="width: 280px; display: flex; justify-content: center;">
+        ${p.image ? `<img src="${p.image}" alt="${p.name}" class="product-img" style="width: 100%; height: auto;">` : getProductSVG(p.svgType)}
+      </div>
     </div>
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
       <span class="role-badge ${p.stock === 'DISPONIBLE' ? 'role-badge--b2c' : 'role-badge--b2b'}">${p.stock}</span>

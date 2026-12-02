@@ -594,3 +594,380 @@
   color: var(--accent-cyan);
   white-space: nowrap;
 }
+
+/* ==========================================================================
+   SECCIÓN ESPECIAL: GEFORCE RTX 5070 Ti 16G FRIEREN EDITION OC
+   ========================================================================== */
+.frieren-showcase {
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 52%, #FFFFFF 100%);
+  color: #16202A;
+  padding: 76px 0;
+  border-top: 3px solid #C69F4E;
+  border-bottom: 3px solid #6E95D6;
+  overflow: hidden;
+}
+
+/* Destello sutil en tonos azul Frieren y dorado */
+.frieren-petal-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 78% 50%, rgba(126, 166, 224, 0.14) 0%, transparent 52%),
+    radial-gradient(circle at 14% 20%, rgba(198, 159, 78, 0.10) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.frieren-showcase .frieren-grid {
+  position: relative;
+  z-index: 2;
+  width: min(1620px, 94%);
+  max-width: 1620px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(400px, 0.75fr) 1.6fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+/* Kicker superior estilo HUD */
+.frieren-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Rajdhani', var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #4A73B8;
+  margin-bottom: 12px;
+}
+
+.frieren-dot {
+  width: 7px;
+  height: 7px;
+  background-color: #C69F4E;
+  display: inline-block;
+}
+
+/* Título principal */
+.frieren-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: #0F1923;
+  margin-bottom: 16px;
+}
+
+.frieren-title-accent {
+  color: #B48933;
+}
+
+.frieren-desc {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: #3D4A57;
+  margin-bottom: 24px;
+  max-width: 560px;
+}
+
+/* Especificaciones en formato HUD limpio */
+.frieren-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.frieren-spec-item {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(15, 25, 35, 0.12);
+  border-left: 3px solid #6E95D6;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.frieren-spec-label {
+  font-family: 'Rajdhani', var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #6B7A8A;
+}
+
+.frieren-spec-value {
+  font-family: 'Oswald', var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #0F1923;
+}
+
+/* Barra de precio y botones */
+.frieren-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(15, 25, 35, 0.12);
+}
+
+.frieren-price-tag {
+  display: block;
+  font-family: 'Rajdhani', var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #4A73B8;
+}
+
+.frieren-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: #0F1923;
+}
+
+.frieren-price small {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6B7A8A;
+}
+
+.frieren-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.frieren-btn-frame {
+  border-color: rgba(15, 25, 35, 0.35);
+}
+
+.frieren-btn-primary {
+  background-color: #0F1923 !important;
+  color: #FFFFFF !important;
+  padding: 13px 24px !important;
+  font-size: 0.78rem !important;
+}
+
+.frieren-btn-primary:hover {
+  background-color: #B48933 !important;
+}
+
+.frieren-btn-secondary {
+  padding: 13px 18px;
+  background-color: transparent;
+  border: 1px solid rgba(15, 25, 35, 0.28);
+  color: #0F1923;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.frieren-btn-secondary:hover {
+  border-color: #4A73B8;
+  color: #4A73B8;
+  background-color: rgba(110, 149, 214, 0.08);
+}
+
+/* Marco Visual de la Tarjeta Gráfica ampliado */
+.frieren-visual {
+  position: relative;
+  width: 100%;
+  display: flex;
+}
+
+.frieren-frame {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(110, 149, 214, 0.35);
+  padding: 20px 24px 18px;
+  box-shadow: 0 22px 50px rgba(15, 25, 35, 0.08);
+  overflow: hidden;
+}
+
+.frieren-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.frieren-corner--tl {
+  top: -2px;
+  left: -2px;
+  border-top: 3px solid #C69F4E;
+  border-left: 3px solid #C69F4E;
+}
+
+.frieren-corner--tr {
+  top: -2px;
+  right: -2px;
+  border-top: 3px solid #6E95D6;
+  border-right: 3px solid #6E95D6;
+}
+
+.frieren-corner--bl {
+  bottom: -2px;
+  left: -2px;
+  border-bottom: 3px solid #6E95D6;
+  border-left: 3px solid #6E95D6;
+}
+
+.frieren-corner--br {
+  bottom: -2px;
+  right: -2px;
+  border-bottom: 3px solid #C69F4E;
+  border-right: 3px solid #C69F4E;
+}
+
+.frieren-badge-top {
+  font-family: 'Rajdhani', var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #B48933;
+  margin-bottom: 10px;
+  text-align: right;
+}
+
+.frieren-gpu-img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  margin: auto 0;
+  display: block;
+  mix-blend-mode: multiply;
+  transform: scale(1.04);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.frieren-frame:hover .frieren-gpu-img {
+  transform: translateY(-6px) scale(1.07);
+}
+
+.frieren-telemetry {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(15, 25, 35, 0.16);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'Rajdhani', var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #4A73B8;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .frieren-showcase .frieren-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .frieren-visual {
+    order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .frieren-showcase {
+    padding: 52px 0;
+  }
+
+  .frieren-specs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Logo Vectorial NVIDIA en esquina superior derecha */
+.frieren-nvidia-logo {
+  position: absolute;
+  top: 22px;
+  right: 36px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 12px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.nvidia-eye-svg {
+  width: 48px;
+  height: 48px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.nvidia-wordmark-group {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.nvidia-wordmark {
+  font-family: 'Inter', var(--font-ui);
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #0F1923;
+}
+
+.nvidia-submark {
+  font-family: 'Rajdhani', var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #535A5F;
+  margin-top: 2px;
+}
+
+/* En pantallas medianas/móviles se recoloca arriba sin tapar el marco de la GPU */
+@media (max-width: 1280px) {
+  .frieren-nvidia-logo {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(1620px, 94%);
+    margin: -36px auto 18px;
+    padding: 0 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 560px) {
+  .frieren-nvidia-logo {
+    margin: -24px auto 16px;
+  }
+
+  .nvidia-eye-svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nvidia-wordmark {
+    font-size: 1.15rem;
+  }
+}

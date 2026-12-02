@@ -150,6 +150,31 @@ const PRODUCTS = [
       ['Resistencia', '1,400 TBW'],
       ['Garantía', '36 meses']
     ]
+  },
+  {
+    id: 'gpu-rtx-5070ti-frieren',
+    name: 'MSI GeForce RTX™ 5070 Ti 16G FRIEREN EDITION OC',
+    category: 'gpus',
+    categoryLabel: 'GPUS · EDICIÓN LIMITADA',
+    spec: '16GB GDDR7 · TRI FROZR 4 · PCIe 5.0',
+    price: 1099.00,
+    stock: 'BAJO PEDIDO',
+    desc: 'Edición coleccionista MSI × Frieren con 16GB GDDR7, refrigeración TRI FROZR 4 y backplate termocrómico Kindled Whisper.',
+    svgType: 'gpu',
+    image: 'img/rtx-5070ti-frieren.png',
+    featuredOnly: true, // Déjalo en true si SOLO quieres verla en el banner especial y no repetida en el catálogo
+    specsList: [
+      ['GPU', 'NVIDIA GeForce RTX 5070 Ti (Blackwell)'],
+      ['Núcleos CUDA', '8,960'],
+      ['Memoria VRAM', '16GB GDDR7 (256-bit · 28 Gbps)'],
+      ['Boost Clock', '2,580 MHz (Extreme) / 2,572 MHz (Gaming)'],
+      ['Refrigeración', 'TRI FROZR 4 + Ventiladores STORMFORCE'],
+      ['Backplate', 'Metálico Kindled Whisper (tinta sensible al calor)'],
+      ['Salidas de Video', '3x DisplayPort 2.1b · 1x HDMI 2.1b'],
+      ['Consumo / PSU', '300W TDP · Fuente recomendada 750W (16-pin)'],
+      ['Dimensiones', '338 × 140 × 50 mm · Dual BIOS'],
+      ['Garantía', '36 meses directa en El Salvador']
+    ]
   }
 ];
 

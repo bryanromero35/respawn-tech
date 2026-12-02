@@ -65,7 +65,9 @@ function updateCartUI() {
 
   container.innerHTML = state.cart.map(item => `
     <div class="cart-item">
-      <div class="cart-item-thumb">${getProductSVG(item.svgType)}</div>
+      <div class="cart-item-thumb">
+        ${item.image ? `<img src="${item.image}" alt="${item.name}">` : getProductSVG(item.svgType)}
+      </div>
       <div>
         <div class="cart-item-title">${item.name}</div>
         <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)} USD</div>
@@ -159,4 +161,8 @@ function updateCheckoutTotals() {
   document.getElementById('chkShippingLabel').textContent = `Envío (${dept} · Gratis en pedidos ≥ $150)`;
   document.getElementById('chkShippingVal').textContent = shipping === 0 ? 'GRATIS' : `$${shipping.toFixed(2)}`;
   document.getElementById('chkTotalVal').textContent = `$${total.toFixed(2)} USD`;
+}
+
+function addFrierenEditionToCart() {
+  addToCart('gpu-rtx-5070ti-frieren');
 }
