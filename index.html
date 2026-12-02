@@ -8,7 +8,7 @@
   <!-- Tipografías Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/navbar.css">
@@ -182,6 +182,106 @@
 
       <!-- Cuadrícula de productos -->
       <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       EDICIÓN ESPECIAL DE COLECCIÓN: RTX 5070 Ti 16G FRIEREN EDITION OC
+       ====================================================================== -->
+  <section class="frieren-showcase" id="edicion-frieren" aria-label="Lanzamiento Especial GeForce RTX 5070 Ti Frieren Edition">
+    <div class="frieren-petal-glow" aria-hidden="true"></div>
+
+    <!-- Logo Vectorial Oficial NVIDIA en esquina superior derecha -->
+    <div class="frieren-nvidia-logo" aria-label="NVIDIA GeForce RTX">
+      <svg class="nvidia-eye-svg" viewBox="0 0 24 24" fill="#76B900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4.011-1.952c-.276 0-.544.018-.785.035m0-4.735v2.138l.424-.027c5.47-.185 9.031 4.47 9.031 4.47s-4.092 4.964-8.352 4.964c-.371 0-.743-.035-1.103-.097v1.325c.309.044.627.062.953.062 3.966 0 6.837-2.023 9.619-4.426.46.371 2.35 1.272 2.738 1.669-2.649 2.217-8.828 4.002-12.331 4.002-.344 0-.671-.018-.979-.053v1.855H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237h-.018c-1.528-.185-2.729 1.246-2.729 1.246s.671 2.411 2.747 3.108M2.456 10.9s2.164-3.197 6.493-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.609-6.492-5.936-6.492-5.936z"/>
+      </svg>
+      <div class="nvidia-wordmark-group">
+        <span class="nvidia-wordmark">NVIDIA</span>
+        <span class="nvidia-submark">GEFORCE RTX</span>
+      </div>
+    </div>
+
+    <div class="container frieren-grid">
+      <!-- Columna Izquierda: Información y Specs -->
+      <div class="frieren-info">
+        <div class="frieren-kicker">
+          <span class="frieren-dot"></span>
+          // EDICIÓN LIMITADA DE COLECCIÓN · MSI × FRIEREN
+        </div>
+
+        <h2 class="frieren-title">
+          GEFORCE RTX™ 5070 Ti<br>
+          <span class="frieren-title-accent">16G FRIEREN EDITION OC</span>
+        </h2>
+
+        <p class="frieren-desc">
+          Arquitectura <strong>NVIDIA Blackwell</strong> fusionada con un acabado de colección en blanco y oro. Equipada con sistema térmico <strong>TRI FROZR 4</strong> y placa posterior metálica <em>Kindled Whisper</em> con tinta sensible al calor que revela el mensaje conmemorativo de Himmel durante tus sesiones de juego. Incluye manta exclusiva de colección.
+        </p>
+
+        <!-- Grid de Especificaciones Técnicas (Mismo lenguaje HUD que la 5080) -->
+        <div class="frieren-specs">
+          <div class="frieren-spec-item">
+            <span class="frieren-spec-label">MEMORIA VRAM</span>
+            <span class="frieren-spec-value">16GB GDDR7</span>
+          </div>
+          <div class="frieren-spec-item">
+            <span class="frieren-spec-label">NÚCLEOS CUDA</span>
+            <span class="frieren-spec-value">8,960 UNITS</span>
+          </div>
+          <div class="frieren-spec-item">
+            <span class="frieren-spec-label">BOOST CLOCK OC</span>
+            <span class="frieren-spec-value">2,580 MHz</span>
+          </div>
+          <div class="frieren-spec-item">
+            <span class="frieren-spec-label">INTERFAZ / PSU</span>
+            <span class="frieren-spec-value">PCIe 5.0 · 750W</span>
+          </div>
+        </div>
+
+        <!-- Precio y Acciones -->
+        <div class="frieren-cta-bar">
+          <div class="frieren-price-box">
+            <span class="frieren-price-tag">PRECIO ESPECIAL · IVA INCLUIDO</span>
+            <div class="frieren-price">$1,099.00 <small>USD</small></div>
+          </div>
+
+          <div class="frieren-actions">
+            <div class="val-btn-frame frieren-btn-frame">
+              <button type="button" class="val-btn frieren-btn-primary" onclick="addFrierenEditionToCart()">
+                AGREGAR AL CARRITO
+              </button>
+            </div>
+            <button type="button" class="frieren-btn-secondary" onclick="openSpecsModal('gpu-rtx-5070ti-frieren')">
+              FICHA TÉCNICA
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Visual del Hardware -->
+      <div class="frieren-visual">
+        <div class="frieren-frame">
+          <span class="frieren-corner frieren-corner--tl"></span>
+          <span class="frieren-corner frieren-corner--tr"></span>
+          <span class="frieren-corner frieren-corner--bl"></span>
+          <span class="frieren-corner frieren-corner--br"></span>
+
+          <div class="frieren-badge-top">MODELO: G507T-16FEC · EDICIÓN LIMITADA</div>
+
+          <img
+            src="img/rtx-5070ti-frieren.png"
+            alt="MSI GeForce RTX 5070 Ti 16G Frieren Edition OC"
+            class="frieren-gpu-img"
+            loading="lazy"
+          >
+
+          <div class="frieren-telemetry">
+            <span>TRI FROZR 4 · DUAL BIOS</span>
+            <span>BACKPLATE TERMOCRÓMICO KINDLED WHISPER</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -824,7 +924,7 @@
     </div>
   </div>
 
- <!-- BANNER HUD DE COOKIES Y POLÍTICA DE DATOS -->
+  <!-- BANNER HUD DE COOKIES Y POLÍTICA DE DATOS -->
   <aside class="cookie-hud-banner" id="cookieBanner" role="dialog" aria-modal="true" aria-label="Aviso de cookies y protección de datos">
     <div class="cookie-hud-box">
       <div class="cookie-hud-corner cookie-hud-corner--tl"></div>
