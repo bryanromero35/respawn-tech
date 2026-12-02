@@ -3,6 +3,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderNavAuth();
   renderProducts();
   updateCartUI();
+  initCookieBanner();
 
   // Cerrar menú de cuenta al hacer clic fuera
   document.addEventListener('click', (e) => {

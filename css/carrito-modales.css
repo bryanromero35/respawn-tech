@@ -442,3 +442,138 @@
 .terms-check { display: flex; align-items: flex-start; gap: 10px; font-size: 0.82rem; color: var(--text-muted-dark); margin-bottom: 18px; cursor: pointer; }
 .terms-check input { margin-top: 3px; accent-color: var(--accent-red); }
 .checkout-totals-box { background-color: #111922; border: 1px solid var(--border-dark); padding: 14px 16px; margin-bottom: 18px; }
+
+/* ==========================================================================
+   MODAL CENTRAL HUD DE COOKIES Y PROTECCIÓN DE DATOS
+   ========================================================================== */
+.cookie-hud-banner {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(9, 14, 20, 0.82);
+  backdrop-filter: blur(5px);
+  z-index: 1800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.cookie-hud-banner.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cookie-hud-box {
+  position: relative;
+  width: min(680px, 100%);
+  background-color: #111111;
+  border: 1px solid var(--border-hud-dark);
+  border-top: 4px solid var(--accent-red);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.85);
+  padding: 32px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transform: scale(0.95);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cookie-hud-banner.show .cookie-hud-box {
+  transform: scale(1);
+}
+
+.cookie-hud-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+.cookie-hud-corner--tl {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid var(--accent-cyan);
+  border-right: 2px solid var(--accent-cyan);
+}
+
+.cookie-hud-corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--accent-red);
+  border-right: 2px solid var(--accent-red);
+}
+
+.cookie-hud-tag {
+  font-family: 'Rajdhani', var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent-cyan);
+  margin-bottom: 6px;
+}
+
+.cookie-hud-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+  color: var(--text-white);
+  margin-bottom: 10px;
+}
+
+.cookie-hud-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted-dark);
+  line-height: 1.6;
+}
+
+.cookie-hud-link {
+  color: var(--accent-red);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.cookie-hud-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hud-dark);
+}
+
+.cookie-btn--deny {
+  padding: 13px 20px;
+  border: 1px solid var(--border-hud-dark);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--text-on-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.cookie-btn--deny:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background-color: rgba(0, 240, 255, 0.08);
+}
+
+@media (max-width: 600px) {
+  .cookie-hud-box {
+    padding: 24px 20px;
+  }
+
+  .cookie-hud-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .cookie-hud-actions .val-btn-frame,
+  .cookie-hud-actions .val-btn {
+    width: 100%;
+  }
+}
