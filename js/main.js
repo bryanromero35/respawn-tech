@@ -229,3 +229,23 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('checkoutSuccessContainer').style.display = 'block';
   });
 });
+
+/* === EFECTO PARALLAX + GLITCH CON EL MOUSE EN EL HERO === */
+(function initHeroMouseEffect() {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+
+  hero.addEventListener('mousemove', (e) => {
+    const rect = hero.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 a 1
+    const my = ((e.clientY - rect.top) / rect.height - 0.5) * 2; // -1 a 1
+
+    hero.style.setProperty('--mx', mx.toFixed(3));
+    hero.style.setProperty('--my', my.toFixed(3));
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    hero.style.setProperty('--mx', '0');
+    hero.style.setProperty('--my', '0');
+  });
+})();

@@ -416,7 +416,7 @@
 }
 
 /* ==========================================================================
-   5. SECCIÓN DIVIDIDA "SOMOS RESPAWN TECH" (ESTILO "WE ARE VALORANT" - #ECE8E1)
+   5. SECCIÓN DIVIDIDA "SOMOS RESPAWN TECH" (#ECE8E1)
    ========================================================================== */
 .about-section {
   position: relative;
@@ -483,6 +483,78 @@
   text-transform: uppercase;
   color: var(--text-on-light);
   margin-top: 4px;
+}
+
+/* Fila de botón CTA + Redes Sociales en una sola línea */
+.about-cta-social-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.about-cta-social-row .val-btn-frame {
+  flex-shrink: 0;
+}
+
+.about-cta-social-row .val-btn {
+  padding: 13px 20px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.social-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.social-label {
+  font-family: 'Rajdhani', var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted-light);
+  white-space: nowrap;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.social-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-hud-light);
+  background-color: transparent;
+  color: var(--text-on-light);
+  transition: all 0.22s ease;
+}
+
+.social-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.social-btn:hover {
+  background-color: var(--bg-dark);
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(255, 70, 85, 0.25);
+}
+
+@media (max-width: 640px) {
+  .about-cta-social-row {
+    flex-wrap: wrap;
+  }
 }
 
 /* Showcase técnico interactivo de PC Gaming */
